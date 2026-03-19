@@ -1,0 +1,54 @@
+print("*** Máquina de Snacks ***")
+compra_parcial = []
+snacks = [
+    {'id':1, 'nombre':'papas', 'precio':1490.90},
+    {'id':2, 'nombre':'refresco', 'precio':1190.90},
+    {'id':3, 'nombre':'sandwich', 'precio':490.90}
+]
+opcion_elegida = None
+def mostrar_snacks():
+    print("\n--- Snacks disponible ---\n")
+    for snack in snacks:
+        print(f"ID: {snack['id']} -> {snack['nombre']} - {snack['precio']:.2f}")
+def comprar_snacks():
+    snack_elegido = int(input("Que Snack Quieres Comprar? (ID): "))
+    for snack in snacks:
+        if snack_elegido == snack['id']:
+            id = snack['id']
+            nombre = snack['nombre']
+            precio = snack['precio']
+            compra_parcial.append(snack)
+            print(f"Snack agregado: {snack}")
+            return
+    print(f"Snack NO encontrado")
+
+def mostrar_ticket():
+    print("\n--- Ticket de Venta ---\n")
+    total = 0
+    for producto in compra_parcial:
+        print(f"- {producto['nombre']} - {producto['precio']:.2f}")
+        total += producto['precio']
+    print(f"TOTAL: {total:.2f}")
+    menu ()
+def menu():
+    print(f"""\n--- Menú ---
+        1-Mostrar Snacks
+        2-Comprar Snacks
+        3-Mostrar Ticket
+        4-Salir\n""")
+    opcion_elegida = int(input("Escribe una opcion: "))
+    if opcion_elegida == 1:
+            mostrar_snacks()
+            menu()
+    elif opcion_elegida == 2:
+            comprar_snacks()
+            menu()
+    elif opcion_elegida == 3:
+        mostrar_ticket()
+    elif opcion_elegida == 4:
+        print("Hasta luego!")
+    else:
+        print("Opcion no valida")
+        menu()
+
+menu()
